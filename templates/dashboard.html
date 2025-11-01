@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Панель безопасности</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    /* ====== Панель безопасности ====== */
+    body.dashboard {
+      background: linear-gradient(120deg, #0b1622, #04101a);
+      color: #fff;
+      font-family: 'Segoe UI', sans-serif;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    header {
+      background: rgba(0,255,255,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      border-bottom: 1px solid rgba(0,255,255,0.3);
+    }
+
+    header h1 {
+      font-size: 22px;
+      color: cyan;
+    }
+
+    .header-buttons a {
+      margin-left: 10px;
+      text-decoration: none;
+      color: #000;
+      background: cyan;
+      padding: 8px 14px;
+      border-radius: 8px;
+      transition: 0.3s;
+    }
+
+    .header-buttons a:hover {
+      background: #00ffffa0;
+    }
+
+    main {
+      padding: 30px 60px;
+    }
+
+    .users-section {
+      background: rgba(255,255,255,0.05);
+      border-radius: 12px;
+      padding: 20px;
+      border: 1px solid rgba(0,255,255,0.3);
+      box-shadow: 0 0 20px rgba(0,255,255,0.1);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 15px;
+    }
+
+    th, td {
+      border: 1px solid rgba(0,255,255,0.2);
+      padding: 10px;
+      text-align: center;
+    }
+
+    th {
+      color: cyan;
+      background: rgba(0,255,255,0.1);
+    }
+
+    tr:hover {
+      background: rgba(0,255,255,0.05);
+    }
+
+    .flash-message {
+      margin-bottom: 20px;
+    }
+
+    .flash-message p {
+      padding: 10px;
+      border-radius: 6px;
+    }
+
+    .success { background: #00ff00a0; color: #000; }
+    .danger { background: #ff0000a0; color: #fff; }
+    .warning { background: #ffbf00a0; color: #000; }
+    .info { background: #00ffffa0; color: #000; }
+  </style>
+</head>
+<body class="dashboard">
+
+  <header>
+    <h1>Панель безопасности</h1>
+    <div class="header-buttons">
+      <a href="{{ url_for('change_password') }}">Сменить пароль</a>
+      <a href="{{ url_for('logout') }}">Выйти</a>
+    </div>
+  </header>
+
+  <main>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-message">
+          {% for category, message in messages %}
+            <p class="{{ category }}">{{ message }}</p>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+
+    <section class="users-section">
+      <h2>Список пользователей</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Имя пользователя</th>
+            <th>Пароль (хеш)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+          <tr>
+            <td>{{ user.id }}</td>
+            <td>{{ user.username }}</td>
+            <td>{{ user.password }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+</body>
+</html>

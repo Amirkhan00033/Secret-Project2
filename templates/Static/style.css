@@ -1,0 +1,62 @@
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: radial-gradient(circle at center, #0a1a2f, #000);
+  color: #fff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+
+.login-container {
+  background: rgba(255, 255, 255, 0.05);
+  padding: 40px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,255,255,0.2);
+  width: 320px;
+  text-align: center;
+  border: 1px solid rgba(0,255,255,0.3);
+}
+
+.login-container h2 {
+  margin-bottom: 25px;
+  font-size: 22px;
+  color: cyan;
+}
+
+.login-container input {
+  width: 100%;
+  padding: 10px;
+  margin: 8px 0 15px 0;
+  border: none;
+  border-radius: 8px;
+  background: #0a223f;
+  color: #fff;
+  font-size: 14px;
+  outline: none;
+}
+
+.login-container button {
+  width: 100%;
+  padding: 10px;
+  background: cyan;
+  color: #000;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.login-container button:hover {
+  background: #00ffffb0;
+}
+
+.messages {
+  margin-bottom: 15px;
+}
+
+.success { color: #00ff9f; }
+.danger { color: #ff6060; }
+.info { color: #00bfff; }
